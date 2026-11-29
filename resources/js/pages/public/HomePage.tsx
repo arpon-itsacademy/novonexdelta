@@ -261,12 +261,7 @@ export const HomePage: React.FC = () => {
     ];
 
     if (loading) {
-        return (
-            <PagePreloader
-                title="Loading NovoNex..."
-                subtitle="Setting up courses, mentors, and learning materials"
-            />
-        );
+        return <PagePreloader title="Loading..." />;
     }
 
     if (customPage && Array.isArray(customPage.blocks) && customPage.blocks.length > 0) {
