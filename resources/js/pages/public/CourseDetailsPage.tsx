@@ -221,7 +221,7 @@ export const CourseDetailsPage: React.FC = () => {
                             </div>
 
                             {/* Main Course Title */}
-                            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
+                            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 dark:text-white tracking-tight leading-tight">
                                 {course.title}
                             </h1>
 
@@ -548,6 +548,11 @@ export const CourseDetailsPage: React.FC = () => {
                                     <BookOpen className="w-12 h-12 text-rose-500 opacity-60" />
                                 </div>
                             </div>
+
+                            {/* Course Title in Sticky Card */}
+                            <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-snug line-clamp-2">
+                                {course.title}
+                            </h3>
 
                             {/* Admission Count & Class Start Badges */}
                             <div className="grid grid-cols-2 gap-2.5">

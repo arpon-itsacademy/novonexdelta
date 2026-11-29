@@ -394,7 +394,7 @@ const CourseTabsBlock: React.FC<{ block: PageBlock; isBuilder?: boolean }> = ({ 
                                         {/* Content Body */}
                                         <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
                                             <div className="space-y-3">
-                                                <div className="flex items-center gap-2 text-xs font-semibold text-slate-400">
+                                                <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
                                                     <span className="flex items-center gap-1">
                                                         <Video className="w-3.5 h-3.5 text-sky-500" />
                                                         <span>{course.lessons_count || 0} Classes</span>
@@ -406,17 +406,17 @@ const CourseTabsBlock: React.FC<{ block: PageBlock; isBuilder?: boolean }> = ({ 
                                                     </span>
                                                 </div>
 
-                                                <h3 className="text-base sm:text-lg font-black text-white group-hover:text-rose-400 transition-colors line-clamp-2">
+                                                <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-rose-400 transition-colors line-clamp-2">
                                                     <Link
                                                         to={`/courses/${course.slug}`}
-                                                        className="hover:text-rose-400 transition-colors cursor-pointer"
+                                                        className="hover:text-red-600 dark:hover:text-rose-400 transition-colors cursor-pointer"
                                                     >
                                                         {course.title}
                                                     </Link>
                                                 </h3>
 
                                                 {/* Course feature checklist */}
-                                                <div className="space-y-1.5 pt-1 text-xs text-slate-300">
+                                                <div className="space-y-1.5 pt-1 text-xs text-slate-600 dark:text-slate-300">
                                                     {((course.features && Array.isArray(course.features) && course.features.length > 0)
                                                         ? course.features.filter((f: any) => typeof f === 'string' && f.trim().length > 0)
                                                         : [
@@ -426,7 +426,7 @@ const CourseTabsBlock: React.FC<{ block: PageBlock; isBuilder?: boolean }> = ({ 
                                                         ]
                                                     ).slice(0, 4).map((feat: string, fIdx: number) => (
                                                         <div key={fIdx} className="flex items-start gap-1.5">
-                                                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                                                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 shrink-0 mt-0.5" />
                                                             <span className="line-clamp-1 leading-tight">{feat}</span>
                                                         </div>
                                                     ))}
@@ -434,10 +434,10 @@ const CourseTabsBlock: React.FC<{ block: PageBlock; isBuilder?: boolean }> = ({ 
                                             </div>
 
                                             {/* Pricing & Instructor Row */}
-                                            <div className="pt-4 border-t border-white/10 space-y-3">
+                                            <div className="pt-4 border-t border-slate-100 dark:border-white/10 space-y-3">
                                                 <div className="flex items-center justify-between">
-                                                    <div className="text-xs font-medium text-slate-400 truncate mr-2">
-                                                        Instructor: <span className="font-bold text-white">
+                                                    <div className="text-xs font-medium text-slate-600 dark:text-slate-400 truncate mr-2">
+                                                        Instructor: <span className="font-bold text-slate-900 dark:text-white">
                                                             {course.instructors && course.instructors.length > 0
                                                                 ? course.instructors[0].name
                                                                 : (course.instructor?.name || 'Expert Mentor')}
@@ -446,15 +446,15 @@ const CourseTabsBlock: React.FC<{ block: PageBlock; isBuilder?: boolean }> = ({ 
 
                                                     <div className="text-right shrink-0">
                                                         {(course as any).is_enrolled ? (
-                                                            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-500/20 text-emerald-400 font-bold text-xs rounded-full border border-emerald-500/30">
-                                                                <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                                                            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold text-xs rounded-full border border-emerald-500/30">
+                                                                <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                                                                 <span>Enrolled</span>
                                                             </span>
                                                         ) : course.price === 0 ? (
-                                                            <span className="text-lg font-black text-emerald-400">Free</span>
+                                                            <span className="text-lg font-black text-emerald-600 dark:text-emerald-400">Free</span>
                                                         ) : (
                                                             <div className="flex items-baseline gap-1.5">
-                                                                <span className="text-xl font-black text-white">
+                                                                <span className="text-xl font-black text-slate-900 dark:text-white">
                                                                     {formatBDT(
                                                                         course.sale_price !== null && course.sale_price !== undefined && Number(course.sale_price) < Number(course.price)
                                                                             ? Number(course.sale_price)
