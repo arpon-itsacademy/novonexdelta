@@ -225,11 +225,6 @@ export const CourseDetailsPage: React.FC = () => {
                                 {course.title}
                             </h1>
 
-                            {/* Short Description */}
-                            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
-                                {course.short_description || 'Special online course prepared strictly in accordance with complete syllabus and examination standards.'}
-                            </p>
-
                             {/* Quick Stats & Instructors Row */}
                             <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 border-t border-slate-200/80 dark:border-white/10">
                                 <span className="flex items-center gap-1.5 font-semibold text-slate-800 dark:text-slate-200">
