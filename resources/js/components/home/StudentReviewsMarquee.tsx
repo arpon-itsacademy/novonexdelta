@@ -197,32 +197,32 @@ export const StudentReviewsMarquee: React.FC<StudentReviewsMarqueeProps> = ({
     }
 
     return (
-        <section className="relative py-16 sm:py-24 bg-slate-950 text-white overflow-hidden border-y border-slate-800/80">
+        <section className="relative py-16 sm:py-24 bg-slate-50 dark:bg-[#07080c] text-slate-900 dark:text-white overflow-hidden transition-colors duration-200 border-b border-slate-200/80 dark:border-white/10 font-sans">
             {/* Background Radial Glow */}
-            <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#25a2ee]/10 rounded-full blur-[140px] pointer-events-none" />
-            <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none" />
+            <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-red-600/5 dark:bg-red-600/10 rounded-full blur-[140px] pointer-events-none" />
+            <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-sky-500/5 dark:bg-sky-500/10 rounded-full blur-[140px] pointer-events-none" />
 
             {/* Edge Fade Gradients for Seamless Look */}
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-36 bg-gradient-to-r from-slate-950 via-slate-950/80 to-transparent z-10" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-36 bg-gradient-to-l from-slate-950 via-slate-950/80 to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-36 bg-gradient-to-r from-slate-50 dark:from-[#07080c] via-slate-50/80 dark:via-[#07080c]/80 to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-36 bg-gradient-to-l from-slate-50 dark:from-[#07080c] via-slate-50/80 dark:via-[#07080c]/80 to-transparent z-10" />
 
             {/* Section Header */}
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 mb-12 sm:mb-16 relative z-10">
                 {sectionTag && (
-                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-500/15 to-sky-500/15 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-extrabold shadow-sm">
-                        <Sparkles className="w-4 h-4 text-emerald-400" />
+                    <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs font-black uppercase tracking-wider shadow-2xs">
+                        <Sparkles className="w-4 h-4 fill-current" />
                         <span>{sectionTag}</span>
                     </div>
                 )}
 
                 {sectionTitle && (
-                    <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
+                    <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
                         {sectionTitle}
                     </h2>
                 )}
 
                 {sectionSub && (
-                    <p className="text-xs sm:text-sm lg:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                    <p className="text-xs sm:text-sm lg:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
                         {sectionSub}
                     </p>
                 )}
@@ -243,9 +243,9 @@ export const StudentReviewsMarquee: React.FC<StudentReviewsMarqueeProps> = ({
                                     <div
                                         key={`r1_${item.id}_${idx}`}
                                         onClick={() => setLightboxIndex(realIdx)}
-                                        className="group relative w-[280px] sm:w-[360px] h-[190px] sm:h-[230px] rounded-2xl sm:rounded-3xl bg-slate-900/90 border border-slate-800 hover:border-[#25a2ee]/60 p-2 sm:p-2.5 shadow-md hover:shadow-2xl hover:shadow-[#25a2ee]/15 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer shrink-0 flex items-center justify-center overflow-hidden"
+                                        className="group relative w-[280px] sm:w-[360px] h-[190px] sm:h-[230px] rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0d0f17] border border-slate-200/90 dark:border-white/10 hover:border-red-500/50 p-2 sm:p-2.5 shadow-md hover:shadow-2xl hover:shadow-red-500/15 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer shrink-0 flex items-center justify-center overflow-hidden"
                                     >
-                                        <div className="relative w-full h-full rounded-xl sm:rounded-2xl bg-slate-950 overflow-hidden flex items-center justify-center p-1">
+                                        <div className="relative w-full h-full rounded-xl sm:rounded-2xl bg-slate-100 dark:bg-black/60 overflow-hidden flex items-center justify-center p-1">
                                             <img
                                                 src={getImageUrl(item.url)}
                                                 alt={item.title || 'Student Review'}
@@ -258,7 +258,7 @@ export const StudentReviewsMarquee: React.FC<StudentReviewsMarqueeProps> = ({
                                             />
 
                                             <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-white font-bold text-xs backdrop-blur-2xs">
-                                                <Maximize2 className="w-4 h-4 text-[#25a2ee]" />
+                                                <Maximize2 className="w-4 h-4 text-red-500" />
                                                 <span>Click to Zoom</span>
                                             </div>
                                         </div>
@@ -282,9 +282,9 @@ export const StudentReviewsMarquee: React.FC<StudentReviewsMarqueeProps> = ({
                                     <div
                                         key={`r2_${item.id}_${idx}`}
                                         onClick={() => setLightboxIndex(realIdx)}
-                                        className="group relative w-[280px] sm:w-[360px] h-[190px] sm:h-[230px] rounded-2xl sm:rounded-3xl bg-slate-900/90 border border-slate-800 hover:border-emerald-500/60 p-2 sm:p-2.5 shadow-md hover:shadow-2xl hover:shadow-emerald-500/15 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer shrink-0 flex items-center justify-center overflow-hidden"
+                                        className="group relative w-[280px] sm:w-[360px] h-[190px] sm:h-[230px] rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0d0f17] border border-slate-200/90 dark:border-white/10 hover:border-red-500/50 p-2 sm:p-2.5 shadow-md hover:shadow-2xl hover:shadow-red-500/15 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer shrink-0 flex items-center justify-center overflow-hidden"
                                     >
-                                        <div className="relative w-full h-full rounded-xl sm:rounded-2xl bg-slate-950 overflow-hidden flex items-center justify-center p-1">
+                                        <div className="relative w-full h-full rounded-xl sm:rounded-2xl bg-slate-100 dark:bg-black/60 overflow-hidden flex items-center justify-center p-1">
                                             <img
                                                 src={getImageUrl(item.url)}
                                                 alt={item.title || 'Student Review'}
@@ -297,7 +297,7 @@ export const StudentReviewsMarquee: React.FC<StudentReviewsMarqueeProps> = ({
                                             />
 
                                             <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-white font-bold text-xs backdrop-blur-2xs">
-                                                <Maximize2 className="w-4 h-4 text-emerald-400" />
+                                                <Maximize2 className="w-4 h-4 text-red-500" />
                                                 <span>Click to Zoom</span>
                                             </div>
                                         </div>
