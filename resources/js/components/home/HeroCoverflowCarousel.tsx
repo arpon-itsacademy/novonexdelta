@@ -141,41 +141,13 @@ export const HeroCoverflowCarousel: React.FC<HeroCoverflowCarouselProps> = ({ co
     };
 
     return (
-        <section className="relative pt-6 pb-14 overflow-hidden bg-slate-50 dark:bg-[#07080c] text-slate-900 dark:text-white transition-colors duration-200">
+        <section className="relative pt-4 sm:pt-6 pb-14 overflow-hidden bg-slate-50 dark:bg-[#07080c] text-slate-900 dark:text-white transition-colors duration-200">
             {/* Ambient Background Glow */}
             <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-red-600/10 blur-[140px] rounded-full pointer-events-none" />
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 flex flex-col items-center">
                 
-                {/* 1. Android App Download Pill Badge (Centered as in Screenshot) */}
-                <div className="mb-8">
-                    <a
-                        href="https://play.google.com/store"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-3 px-6 py-2.5 rounded-full bg-white text-slate-950 border border-slate-200 dark:border-white/10 shadow-[0_4px_25px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_25px_rgba(255,255,255,0.18)] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer group"
-                    >
-                        {/* Google Play Triangle Logo */}
-                        <div className="w-5 h-5 flex items-center justify-center shrink-0">
-                            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
-                                <path d="M3.6 2.4C3.2 2.8 3 3.4 3 4.2V19.8C3 20.6 3.2 21.2 3.6 21.6L3.7 21.7L13.7 12V11.8L3.7 2.3L3.6 2.4Z" fill="#00C3FF"/>
-                                <path d="M17 15.3L13.7 12V11.8L17 8.5L17.1 8.6L21 10.8C22.1 11.4 22.1 12.4 21 13L17.1 15.2L17 15.3Z" fill="#FFCF00"/>
-                                <path d="M17.1 15.2L13.7 11.9L3.6 21.6C4 22 4.7 22 5.5 21.6L17.1 15.2Z" fill="#FF3B30"/>
-                                <path d="M17.1 8.6L5.5 2.2C4.7 1.8 4 1.8 3.6 2.2L13.7 11.9L17.1 8.6Z" fill="#00E676"/>
-                            </svg>
-                        </div>
-                        <div className="text-left flex flex-col">
-                            <span className="text-[9px] font-extrabold uppercase tracking-widest text-slate-500 leading-none">
-                                NOVONEX CLASSROOM APP
-                            </span>
-                            <span className="text-xs sm:text-sm font-black text-slate-900 leading-tight">
-                                Download Android App
-                            </span>
-                        </div>
-                    </a>
-                </div>
-
-                {/* 2. 3D Coverflow Multi-card Carousel Slider */}
+                {/* 3D Coverflow Multi-card Carousel Slider */}
                 <div 
                     className="relative w-full max-w-5xl h-[280px] sm:h-[360px] md:h-[420px] flex items-center justify-center"
                     onMouseEnter={() => setIsHovered(true)}
