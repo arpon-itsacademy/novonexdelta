@@ -20,7 +20,6 @@ interface SlideItem {
 
 interface HeroCoverflowCarouselProps {
     courses?: Course[];
-    onDownloadAppClick?: () => void;
 }
 
 export const HeroCoverflowCarousel: React.FC<HeroCoverflowCarouselProps> = ({ courses = [] }) => {
