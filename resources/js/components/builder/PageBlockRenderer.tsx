@@ -232,30 +232,34 @@ const CourseTabsBlock: React.FC<{ block: PageBlock; isBuilder?: boolean }> = ({ 
         }
     };
 
+    const isCoursesPage = typeof window !== 'undefined' && window.location.pathname.startsWith('/courses');
+
     return (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-                <div>
-                    {headingTag && (
-                        <div className="flex items-center gap-2 text-xs font-bold text-sky-600 uppercase tracking-widest mb-2">
-                            <Sparkles className="w-4 h-4" />
-                            <span>{headingTag}</span>
-                        </div>
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+            {!isCoursesPage && (headingTag || headingTitle || viewAllText) && (
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        {headingTag && (
+                            <div className="flex items-center gap-2 text-xs font-bold text-red-600 dark:text-rose-400 uppercase tracking-widest mb-2">
+                                <Sparkles className="w-4 h-4" />
+                                <span>{headingTag}</span>
+                            </div>
+                        )}
+                        <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                            {headingTitle}
+                        </h2>
+                    </div>
+                    {viewAllText && (
+                        <Link
+                            to={s.viewAllLink || '/courses'}
+                            className="inline-flex items-center gap-1.5 text-sm font-bold text-red-600 dark:text-rose-400 hover:text-red-700 dark:hover:text-rose-300"
+                        >
+                            <span>{viewAllText}</span>
+                            <ArrowRight className="w-4 h-4" />
+                        </Link>
                     )}
-                    <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                        {headingTitle}
-                    </h2>
                 </div>
-                {viewAllText && (
-                    <Link
-                        to={s.viewAllLink || '/courses'}
-                        className="inline-flex items-center gap-1.5 text-sm font-bold text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300"
-                    >
-                        <span>{viewAllText}</span>
-                        <ArrowRight className="w-4 h-4" />
-                    </Link>
-                )}
-            </div>
+            )}
 
             {/* Configured Tabs Bar */}
             <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-thin">

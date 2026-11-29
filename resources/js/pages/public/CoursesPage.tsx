@@ -221,17 +221,21 @@ export const CoursesPage: React.FC = () => {
         return [1, '...', current - 1, current, current + 1, '...', total];
     };
 
-    // If page is fully customized with custom blocks (beyond standard grid), render builder view
-    const isCustomizedInBuilder = pageConfig && 
-        Array.isArray(pageConfig.blocks) && 
-        pageConfig.blocks.length > 0 &&
-        pageConfig.blocks.some(b => b.type !== 'course_tabs');
+    // Filter out redundant heading banner sections on /courses
+    const displayBlocks = (pageConfig?.blocks || []).filter(b => 
+        b.id !== 'block_hero_courses' && 
+        b.type !== 'cta_banner' &&
+        !(b.settings?.title && (b.settings.title.includes('কোর্স') || b.settings.title.toLowerCase().includes('course')))
+    );
 
-    if (isCustomizedInBuilder && pageConfig) {
+    const isCustomizedInBuilder = displayBlocks.length > 0 &&
+        displayBlocks.some(b => b.type !== 'course_tabs');
+
+    if (isCustomizedInBuilder) {
         return (
             <div className="space-y-0">
-                {pageConfig.custom_css && <style>{pageConfig.custom_css}</style>}
-                {pageConfig.blocks.map(block => (
+                {pageConfig?.custom_css && <style>{pageConfig.custom_css}</style>}
+                {displayBlocks.map(block => (
                     <PageBlockRenderer key={block.id} block={block} isBuilder={false} />
                 ))}
             </div>
@@ -241,20 +245,12 @@ export const CoursesPage: React.FC = () => {
     const currentCategoryObj = categories.find(c => c.slug === activeCategory);
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-10">
-            {/* Header & Search */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-slate-200/80 dark:border-slate-800 pb-8">
-                <div>
-                    <div className="inline-flex items-center gap-2 text-xs font-bold text-[#25a2ee] uppercase tracking-widest mb-2">
-                        <Sparkles className="w-4 h-4" />
-                        <span>Course Catalog</span>
-                    </div>
-                    <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                        {currentCategoryObj ? currentCategoryObj.name : 'All Courses'}
-                    </h1>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                        {currentCategoryObj?.description || 'Choose the right course to achieve your goals. Comprehensive preparation with top instructors.'}
-                    </p>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+            {/* Clean Top Search & Controls Bar (No redundant "All Courses Somuho" banner) */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/80 dark:border-white/10">
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                    <Layers className="w-4 h-4 text-red-600 dark:text-rose-400" />
+                    <span>{currentCategoryObj ? currentCategoryObj.name : 'All Courses'}</span>
                 </div>
 
                 {/* Search Bar with dedicated Search button */}
